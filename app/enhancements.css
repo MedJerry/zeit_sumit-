@@ -1,0 +1,48 @@
+/* App-only enhancements. This stylesheet is injected only into /app/ by sw.js. */
+/* Card size + spacing (matches the reference screenshots).
+   Landscape: each card = 28% of the width, gap = 7% of a card.
+   Portrait : each card = 59.4% of the width, stacked with an even gap. */
+@media (min-width: 641px), (orientation: landscape) {
+  :root {
+    --cw: min(28vw, 62dvh);
+    --gap: calc(var(--cw) * 0.07);
+    --radius: calc(var(--cw) * 0.075);
+  }
+  .stage { padding: 0; }
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  :root {
+    --gap: clamp(18px, 4.5vw, 32px);
+    --cw: min(59.4vw, calc((100dvh - 2 * var(--gap) - 48px) / 3));
+    --radius: calc(var(--cw) * 0.075);
+  }
+  /* even space above and below the stack, so the cards sit in the middle */
+  .stage { padding: calc(var(--sat, 0px) + 24px) 0 calc(var(--sab, 0px) + 24px); }
+  /* timer modes also show the status line + play button under the cards */
+  body.mode-stopwatch, body.mode-countdown, body.mode-pomodoro {
+    --cw: min(59.4vw, calc((100dvh - 2 * var(--gap) - 240px) / 3));
+  }
+  body.mode-stopwatch .stage,
+  body.mode-countdown .stage,
+  body.mode-pomodoro .stage { padding-bottom: calc(var(--sab, 0px) + 128px); }
+}
+
+/* The bottom/side mode selector fades away when idle and returns on interaction. */
+.modes {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+body.zeit-controls-hidden .modes {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modes { transition: none; }
+}
+
+/* Clock mode has no status line, so don't let its empty space push the cards off-centre. */
+body.mode-clock .status { display: none; }

@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zeit – Flip Timer</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Zeit – Let's conquer discipline. A distraction-free flip timer with no ads.">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<style>
+@font-face {
+  font-family: 'Oswald';
+  src: url(data:font/woff2;base64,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) format('woff2');
+  font-weight: 700;
+}
+
+:root {
+  --bg: #000;
+  --card: #111111;
+  --digit: #b8b8b8;
+  --line: #000;
+  --muted: #5a5a5a;
+  --cw: min(25vw, 48vh);
+  --gap: calc(var(--cw) * 0.07);
+  --radius: calc(var(--cw) * 0.075);
+  --dur: 0.5s;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-user-select: none; user-select: none; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--digit);
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  overflow: hidden;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- stage / clock ---------- */
+.stage {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.clock { display: flex; gap: var(--gap); align-items: center; }
+
+.card-wrap { position: relative; width: var(--cw); height: var(--cw); }
+
+.card {
+  position: relative;
+  width: 100%; height: 100%;
+  perspective: calc(var(--cw) * 4);
+  font-size: calc(var(--cw) * 0.76);
+  line-height: 1;
+}
+
+.half {
+  position: absolute; left: 0; width: 100%; height: 50%;
+  overflow: hidden;
+  background: var(--card);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.half.top { top: 0; border-radius: var(--radius) var(--radius) 0 0; transform-origin: 50% 100%; }
+.half.bottom { bottom: 0; border-radius: 0 0 var(--radius) var(--radius); transform-origin: 50% 0; }
+
+.half .num {
+  position: absolute; left: 0; width: 100%; height: 200%;
+  display: flex; align-items: center; justify-content: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--digit);
+  padding-top: 0.04em;
+}
+.half.top .num { top: 0; }
+.half.bottom .num { top: -100%; }
+
+/* centre split line */
+.card::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%;
+  height: calc(var(--cw) * 0.008 + 1px);
+  transform: translateY(-50%);
+  background: var(--line);
+  z-index: 20; pointer-events: none;
+}
+
+.flip-top, .flip-bottom { z-index: 10; }
+.flip-top { animation: none; }
+.card.flipping .flip-top { animation: flipTop calc(var(--dur) / 2) ease-in forwards; }
+.card.flipping .flip-bottom { animation: flipBottom calc(var(--dur) / 2) ease-out calc(var(--dur) / 2) forwards; }
+.flip-bottom { transform: rotateX(90deg); }
+
+@keyframes flipTop {
+  0%   { transform: rotateX(0deg); filter: brightness(1); }
+  100% { transform: rotateX(-90deg); filter: brightness(0.5); }
+}
+@keyframes flipBottom {
+  0%   { transform: rotateX(90deg); filter: brightness(0.5); }
+  100% { transform: rotateX(0deg); filter: brightness(1); }
+}
+
+/* small tag at bottom-left of first card (like "PM") */
+.tag {
+  position: absolute;
+  left: calc(var(--cw) * 0.07);
+  bottom: calc(var(--cw) * 0.05);
+  font-size: calc(var(--cw) * 0.07);
+  letter-spacing: 0.04em;
+  color: var(--digit);
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* hover steppers (setup in countdown mode) */
+.adj {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: calc(var(--cw) * 0.22); height: calc(var(--cw) * 0.14);
+  color: var(--digit); opacity: 0; pointer-events: none;
+  transition: opacity .2s; z-index: 40;
+  display: flex; align-items: center; justify-content: center;
+}
+.adj svg { width: 70%; height: 100%; stroke-width: 2.4; }
+.adj.up { top: calc(var(--cw) * 0.02); }
+.adj.down { bottom: calc(var(--cw) * 0.02); }
+body.editable .card-wrap:hover .adj { opacity: .85; pointer-events: auto; }
+body.editable .card-wrap:hover .adj:hover { opacity: 1; }
+
+.status {
+  margin-top: calc(var(--cw) * 0.16);
+  font-size: calc(var(--cw) * 0.085);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+/* ended flash */
+.clock.ended .card { animation: blink .55s steps(2, jump-none) 6; }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* ---------- left-middle mode circles (pill colours) ---------- */
+.modes {
+  position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 14px; z-index: 50;
+}
+.mode-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #141414; color: #bdbdbd; border: 1px solid #333;
+  transition: background .45s ease, color .45s ease, border-color .45s ease;
+}
+.mode-btn .mk { display: grid; place-items: center; transition: transform .45s cubic-bezier(.6,.05,.25,1); }
+.mode-btn .mk svg { width: 17px; height: 17px; }
+.mode-btn .ml { display: none; }
+.mode-btn:hover { border-color: #666; color: #eee; }
+.mode-btn.active { background: #d0d0d0; color: #0a0a0a; border-color: #d0d0d0; }
+.mode-btn.active .mk { transform: rotate(360deg); }
+
+.icon-btn {
+  position: absolute; top: 18px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; color: #6a6a6a; z-index: 50;
+  transition: color .2s, background .2s;
+}
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn:hover { color: #ddd; background: #121212; }
+.icon-btn.fs { right: 18px; }
+.icon-btn.gear { right: 58px; }
+
+/* ---------- slide switch pill ---------- */
+.dock {
+  position: absolute; left: 0; right: 0; bottom: 5vh;
+  display: flex; justify-content: center; align-items: center; gap: 14px;
+}
+.pill {
+  position: relative; display: flex; align-items: center; gap: 14px;
+  height: 60px; min-width: 210px; padding: 6px 28px 6px 6px;
+  border-radius: 999px;
+  background: #d0d0d0; color: #1a1a1a;
+  border: 1px solid #d0d0d0;
+  cursor: pointer; touch-action: none; outline: none;
+  transition: background .45s ease, color .45s ease, border-color .45s ease;
+}
+.pill:focus-visible { box-shadow: 0 0 0 2px #666; }
+.knob {
+  position: relative; width: 48px; height: 48px; border-radius: 50%;
+  background: #ebebeb; color: #0a0a0a;
+  display: grid; place-items: center; flex: none;
+  transition: transform .45s cubic-bezier(.6,.05,.25,1), background .45s ease, color .45s ease;
+}
+.ico { position: absolute; width: 22px; height: 22px; fill: currentColor; stroke: none; transition: opacity .3s, transform .45s; }
+.ico.play { opacity: 1; transform: translateX(1px) rotate(0); }
+.ico.pause { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.pill-text { line-height: 1.15; white-space: nowrap; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif; }
+.pill-main { font-size: 26px; font-variant-numeric: tabular-nums; letter-spacing: 0; font-weight: 500; }
+.pill-sub { font-size: 15px; opacity: .6; letter-spacing: 0; font-weight: 400; }
+
+.pill.on { background: #141414; color: #d6d6d6; border-color: #3a3a3a; }
+.pill.on .knob { background: #d6d6d6; color: #0a0a0a; }
+.pill.on .ico.play { opacity: 0; transform: rotate(90deg) scale(.6); }
+.pill.on .ico.pause { opacity: 1; transform: rotate(0); }
+
+.reset {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; color: #8a8a8a;
+  background: #0d0d0d; border: 1px solid #262626;
+  transition: color .2s, border-color .2s, transform .4s;
+}
+.reset svg { width: 20px; height: 20px; }
+.reset:hover { color: #eee; border-color: #555; }
+.reset:active { transform: rotate(-180deg); }
+
+/* ---------- settings panel (menu style) ---------- */
+.panel {
+  position: absolute; top: 60px; right: 18px; width: 320px; z-index: 60;
+  background: linear-gradient(145deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 38%, rgba(255,255,255,.07) 100%), rgba(34,36,38,.52);
+  -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.25), 0 24px 60px rgba(0,0,0,.55);
+  border-radius: 30px;
+  padding: 10px 24px 14px; display: flex; flex-direction: column; gap: 0;
+  box-shadow: 0 24px 60px rgba(0,0,0,.65);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif; font-size: 15px; color: #a8a8a8;
+}
+.panel[hidden] { display: none; }
+.panel .sec { padding: 12px 0 10px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.panel .sec:last-of-type { border-bottom: 0; }
+.panel .sec-head { display: flex; align-items: center; gap: 16px; color: #f2f2f2; }
+.panel .sec-head svg { width: 24px; height: 24px; flex: none; }
+.panel .sec-head b { display: block; font-weight: 500; font-size: 19px; line-height: 1.2; }
+.panel .sec-head small { display: block; font-size: 14px; color: #8f8f8f; margin-top: 2px; }
+.panel label { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-left: 40px; color: #cfcfcf; }
+.panel input {
+  width: 68px; background: rgba(0,0,0,.35); color: #eee; border: 1px solid rgba(255,255,255,.14);
+  border-radius: 999px; padding: 5px 8px; text-align: center; font-family: inherit; font-size: 15px; outline: none; -webkit-user-select: text; user-select: text;
+}
+.panel input:focus { border-color: #777; }
+.panel .save { font-family: inherit; font-size: 16px; margin-top: 8px; background: #d0d0d0; color: #111; border-radius: 999px; padding: 11px; font-weight: 600; }
+.panel .save:hover { background: #e4e4e4; }
+
+/* real-time clock mode: no start/pause controls */
+body.mode-clock .dock { visibility: hidden; }
+
+.panel { max-height: calc(100vh - 80px); overflow-y: auto; scrollbar-width: none; }
+.panel::-webkit-scrollbar { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 40px; }
+.chips button { background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.14); color: #d0d0d0; border-radius: 999px; padding: 6px 13px; font-size: 14px; font-family: inherit; }
+.chips button:hover { border-color: #777; color: #fff; }
+
+
+/* ---------- promises ---------- */
+body.mode-promises .dock { display: none; }
+body.mode-promises .stage { pointer-events: none; }
+body.mode-promises .clock { filter: blur(5px); opacity: .62; }
+body.mode-promises .status { display: none; }
+.orbs { display: none !important; }
+.promises {
+  position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; gap: 16px;
+  padding: 58px 40px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif;
+  color: #f0f0f0;
+}
+body.mode-promises .promises { display: flex; }
+.pr-top { width: min(760px, 100%); display: flex; align-items: baseline; justify-content: space-between; }
+.pr-top h2 { font-weight: 500; font-size: 26px; }
+.orbs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.orbs i { position: absolute; border-radius: 50%; filter: blur(32px); }
+.orbs i:nth-child(1) { width: 240px; height: 240px; left: 16%; top: -60px; background: rgba(140,160,180,.26); }
+.orbs i:nth-child(2) { width: 200px; height: 200px; right: 8%; top: 300px; background: rgba(70,150,100,.20); }
+.orbs i:nth-child(3) { width: 260px; height: 180px; left: 34%; bottom: -70px; background: rgba(120,120,140,.22); }
+.promises > :not(.orbs) { position: relative; z-index: 1; }
+.pr-acc { display: flex; align-items: center; gap: 14px; padding: 8px 20px 8px 10px; border-radius: 999px;
+  background: linear-gradient(145deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 38%, rgba(255,255,255,.07) 100%), rgba(34,36,38,.52);
+  -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.25), 0 10px 26px rgba(0,0,0,.55); }
+.pr-acc .ring { --p: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 600; color: #fff;
+  background: conic-gradient(#d6d6d6 calc(var(--p) * 1%), rgba(255,255,255,.14) 0); position: relative; }
+.pr-acc .ring::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #202224; }
+.pr-acc .ring span { position: relative; }
+.pr-acc b { display: block; font-weight: 500; font-size: 15px; color: #f0f0f0; line-height: 1.2; }
+.pr-acc small { display: block; font-size: 12.5px; color: #9a9a9a; }
+.pr-add { width: min(760px, 100%); display: flex; gap: 10px; }
+.pr-add input {
+  flex: 1; height: 48px; background: rgba(255,255,255,.07); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); border-radius: 999px;
+  color: #f0f0f0; padding: 0 22px; font: inherit; font-size: 16px; outline: none; -webkit-user-select: text; user-select: text;
+}
+.pr-add input:focus { border-color: #777; }
+.pr-add button { height: 48px; padding: 0 26px; border-radius: 999px; background: #d0d0d0; color: #111; font: inherit; font-weight: 600; font-size: 15px; }
+.pr-add button:hover { background: #e4e4e4; }
+.pr-grid {
+  width: min(760px, 100%); flex: 1; overflow-y: auto; padding: 4px 2px 12px; scrollbar-width: none;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-content: start;
+}
+.pr-grid::-webkit-scrollbar { display: none; }
+.tile {
+  position: relative; display: flex; flex-direction: column; gap: 12px;
+  background: linear-gradient(145deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 38%, rgba(255,255,255,.07) 100%), rgba(34,36,38,.52);
+  -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.25), 0 16px 38px rgba(0,0,0,.55);
+  border-radius: 30px; padding: 20px 22px 16px;
+  transition: border-color .3s, background .3s;
+}
+.tile.right { border-color: rgba(95,200,130,.55); } .tile.wrong { border-color: rgba(230,100,100,.5); }
+.tile .txt { font-size: 18px; line-height: 1.35; padding-right: 22px; word-break: break-word; }
+.tile .meta { font-size: 13px; color: #8f8f8f; }
+.tile .acts { display: flex; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); }
+.tile .acts button {
+  flex: 1; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 7px;
+  background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.14); color: #d6d6d6; font: inherit; font-size: 15px;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.tile .acts button svg { width: 17px; height: 17px; stroke-width: 2.2; }
+.tile .acts button:hover { border-color: #777; }
+.tile .acts .r.on { background: rgba(47,120,72,.75); border-color: rgba(110,210,140,.6); color: #e8fbee; }
+.tile .acts .w.on { background: rgba(140,55,55,.75); border-color: rgba(235,120,120,.55); color: #ffeaea; }
+.tile .del { position: absolute; top: 14px; right: 16px; width: 26px; height: 26px; color: #777; display: grid; place-items: center; border-radius: 50%; }
+.tile .del svg { width: 15px; height: 15px; }
+.tile .del:hover { color: #eee; background: rgba(0,0,0,.35); }
+.pr-empty { grid-column: 1 / -1; text-align: center; color: #8f8f8f; padding: 50px 0; font-size: 16px; }
+
+/* =====================================================================
+   MOBILE / TOUCH LAYER  (phones, tablets, landscape phones)
+   Everything above is the original desktop design and is unchanged.
+   ===================================================================== */
+:root { --sat: env(safe-area-inset-top, 0px); --sar: env(safe-area-inset-right, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); }
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+button, .pill, .chips button { touch-action: manipulation; }
+@supports (height: 100dvh) {
+  html, body { height: 100dvh; }
+  :root { --cw: min(25vw, 48dvh); }
+}
+/* keep controls out of notches / home indicator */
+.icon-btn { top: calc(18px + var(--sat)); }
+.icon-btn.fs { right: calc(18px + var(--sar)); }
+.icon-btn.gear { right: calc(58px + var(--sar)); }
+.modes { left: calc(22px + var(--sal)); }
+.dock { bottom: max(5vh, calc(var(--sab) + 16px)); }
+body.no-fs .icon-btn.fs { display: none; }
+body.no-fs .icon-btn.gear { right: calc(18px + var(--sar)); }
+
+/* promises: let the input shrink so the Add button never gets pushed off-screen */
+.pr-add input { min-width: 0; }
+.pr-add button { flex: none; }
+/* promises grid never wider than the screen */
+.pr-grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+
+/* ---- touch devices: bigger tap targets, steppers visible (no hover on touch) ---- */
+@media (pointer: coarse) {
+  .mode-btn { width: 44px; height: 44px; }
+  .mode-btn .mk svg { width: 20px; height: 20px; }
+  .icon-btn { width: 44px; height: 44px; top: calc(14px + var(--sat)); }
+  .icon-btn svg { width: 22px; height: 22px; }
+  .icon-btn.fs { right: calc(12px + var(--sar)); }
+  .icon-btn.gear { right: calc(60px + var(--sar)); }
+  body.no-fs .icon-btn.gear { right: calc(12px + var(--sar)); }
+  .modes { gap: 12px; }
+  body.editable .adj { opacity: .8; pointer-events: auto; }
+  .adj { width: max(calc(var(--cw) * 0.3), 52px); height: max(calc(var(--cw) * 0.17), 40px); }
+  .chips button { padding: 10px 16px; font-size: 15px; }
+  .panel input { font-size: 16px; height: 40px; width: 76px; }   /* 16px stops iOS zooming on focus */
+  .panel .save { padding: 14px; }
+  .tile .acts button { height: 46px; }
+  .tile .del { width: 40px; height: 40px; top: 10px; right: 10px; }
+  .tile .del svg { width: 18px; height: 18px; }
+}
+
+/* ---- phones, portrait: stack h / m / s vertically, mode buttons in a bottom bar ---- */
+@media (max-width: 640px) and (orientation: portrait) {
+    :root { --bar-b: max(14px, calc(var(--sab) + 10px)); --gap: 16px; --cw: min(80vw, calc((100vh - 254px - var(--sat) - var(--sab)) / 3)); }
+  @supports (height: 100dvh) { :root { --cw: min(80vw, calc((100dvh - 254px - var(--sat) - var(--sab)) / 3)); } }
+  .clock { flex-direction: column; }
+  .status { margin-top: calc(var(--cw) * 0.12); }
+  .tag { font-size: calc(var(--cw) * 0.058); left: calc(var(--cw) * 0.05); }
+
+  /* clock sits between the top icons and the bottom bar */
+    .stage { padding: calc(52px + var(--sat)) 0 calc(140px + var(--sab)); }
+
+  /* bottom bar: the 5 mode buttons */
+  .modes { top: auto; bottom: var(--bar-b); left: 0; right: 0; transform: none;
+           flex-direction: row; justify-content: center; gap: 12px; }
+  /* play/pause pill sits just above the bar */
+  .dock { bottom: calc(var(--bar-b) + 44px + 18px); }
+
+  /* settings becomes a near full-width sheet below the gear */
+  .panel { top: calc(68px + var(--sat)); left: 12px; right: 12px; width: auto; border-radius: 26px;
+           padding: 8px 18px 14px; max-height: calc(100dvh - 170px - var(--sat) - var(--sab)); }
+
+  /* promises */
+  .promises { padding: calc(64px + var(--sat)) 14px calc(86px + var(--sab)); gap: 12px; }
+  .pr-top { flex-wrap: wrap; gap: 10px; align-items: center; }
+  .pr-top h2 { font-size: 24px; }
+  .pr-acc { padding: 6px 16px 6px 8px; }
+  .pr-add button { padding: 0 20px; }
+  .tile { border-radius: 24px; padding: 18px 18px 14px; }
+  body.mode-promises .stage { visibility: hidden; }   /* blurred clock behind text hurts legibility on a small screen */
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  .modes { gap: 8px; }
+  .pill { min-width: 190px; padding-right: 22px; }
+}
+
+/* ---- phones, landscape (short screens) ---- */
+@media (max-height: 480px) and (orientation: landscape) {
+  :root { --cw: min(23vw, 52vh); }
+  @supports (height: 100dvh) { :root { --cw: min(23vw, 52dvh); } }
+  .status { margin-top: calc(var(--cw) * 0.08); }
+  .modes { gap: 8px; }
+  .dock { bottom: max(10px, calc(var(--sab) + 6px)); }
+  .pill { height: 52px; min-width: 190px; gap: 10px; }
+  .knob { width: 40px; height: 40px; }
+  .pill-main { font-size: 22px; } .pill-sub { font-size: 13px; }
+  .reset { width: 44px; height: 44px; }
+  .panel { top: calc(64px + var(--sat)); right: calc(12px + var(--sar)); width: min(340px, calc(100vw - 100px)); max-height: calc(100dvh - 76px - var(--sat) - var(--sab)); }
+  .promises { padding-top: calc(64px + var(--sat)); padding-bottom: 10px; padding-right: calc(24px + var(--sar)); padding-left: calc(84px + var(--sal)); gap: 10px; }
+  .pr-top h2 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mode switcher: three mini circles, left middle -->
+<nav class="modes" id="modes">
+  <button class="mode-btn" data-mode="clock" title="Real time clock (1)" aria-label="Clock">
+    <span class="mk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg></span><span class="ml">Clock</span>
+  </button>
+  <button class="mode-btn" data-mode="stopwatch" title="Timer (2)" aria-label="Timer">
+    <span class="mk"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5M12 3v3"/></svg></span><span class="ml">Timer</span>
+  </button>
+  <button class="mode-btn" data-mode="countdown" title="Countdown (3)" aria-label="Countdown">
+    <span class="mk"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg></span><span class="ml">Countdown</span>
+  </button>
+  <button class="mode-btn" data-mode="pomodoro" title="Pomodoro (4)" aria-label="Pomodoro">
+    <span class="mk"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1-3.5 3-4M12 7c-1-1.5-3-2-5-1.5M12 7l-2-2.5"/></svg></span><span class="ml">Pomodoro</span>
+  </button>
+  <button class="mode-btn" data-mode="promises" title="Promises (5)" aria-label="Promises">
+    <span class="mk"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 14.5l2 2 3.5-4"/></svg></span><span class="ml">Promises</span>
+  </button>
+</nav>
+
+<button class="icon-btn gear" id="gearBtn" title="Pomodoro settings" aria-label="Settings">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+</button>
+<button class="icon-btn fs" id="fsBtn" title="Fullscreen (F)" aria-label="Fullscreen">
+  <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+</button>
+
+<main class="stage" id="stage">
+  <div class="clock" id="clock">
+    <div class="card-wrap" data-unit="h">
+      <button class="adj up" aria-label="Increase hours"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      <div class="card" id="card-h"></div>
+      <button class="adj down" aria-label="Decrease hours"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <div class="card-wrap" data-unit="m">
+      <button class="adj up" aria-label="Increase minutes"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      <div class="card" id="card-m"></div>
+      <button class="adj down" aria-label="Decrease minutes"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <div class="card-wrap" data-unit="s">
+      <button class="adj up" aria-label="Increase seconds"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      <div class="card" id="card-s"></div>
+      <button class="adj down" aria-label="Decrease seconds"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+</main>
+
+<section class="promises" id="promises">
+  <div class="orbs"><i></i><i></i><i></i></div>
+  <div class="pr-top"><h2>Promises</h2><div class="pr-acc"><div class="ring" id="prRing"><span id="prPct">–</span></div><div><b>Completion accuracy</b><small id="prSub">No promises yet</small></div></div></div>
+  <form class="pr-add" id="prForm" autocomplete="off">
+    <input id="prInput" placeholder="I promise myself&hellip;" maxlength="140">
+    <button type="submit">Add</button>
+  </form>
+  <div class="pr-grid" id="prGrid"></div>
+</section>
+
+<!-- Slide switch: light pill (play) -> dark pill (pause) -->
+<div class="dock">
+  <div class="pill" id="pill" role="switch" aria-checked="false" tabindex="0" title="Start / Pause (Space)">
+    <div class="knob">
+      <svg class="ico play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+      <svg class="ico pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </div>
+    <div class="pill-text">
+      <div class="pill-main" id="pillMain">0:00:00</div>
+      <div class="pill-sub" id="pillSub">Stopwatch</div>
+    </div>
+  </div>
+  <button class="reset" id="resetBtn" title="Reset (R)" aria-label="Reset">
+    <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg>
+  </button>
+</div>
+
+<div class="panel" id="panel" hidden>
+  <div class="sec">
+    <div class="sec-head">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5M12 3v3"/></svg>
+      <div><b>Timer</b><small>Study goal</small></div>
+    </div>
+    <div class="chips" id="chips">
+      <button data-min="0">None</button><button data-min="30">30m</button><button data-min="60">1h</button><button data-min="120">2h</button><button data-min="180">3h</button><button data-min="240">4h</button>
+    </div>
+    <label>Custom hours<input type="number" id="setGoalH" min="0" max="23"></label>
+    <label>Custom minutes<input type="number" id="setGoalM" min="0" max="59"></label>
+  </div>
+  <div class="sec">
+    <div class="sec-head">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1-3.5 3-4M12 7c-1-1.5-3-2-5-1.5M12 7l-2-2.5"/></svg>
+      <div><b>Pomodoro</b><small>Focus and breaks</small></div>
+    </div>
+    <label>Focus (min)<input type="number" id="setFocus" min="1" max="180"></label>
+    <label>Short break (min)<input type="number" id="setShort" min="1" max="60"></label>
+    <label>Long break (min)<input type="number" id="setLong" min="1" max="90"></label>
+    <label>Rounds before long break<input type="number" id="setRounds" min="1" max="12"></label>
+  </div>
+  <button class="save" id="saveBtn">Save</button>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ================= Flip card ================= */
+  class FlipCard {
+    constructor(el) {
+      this.el = el;
+      this.value = '00';
+      this.flipping = false;
+      this.pending = null;
+      el.innerHTML = `
+        <div class="half top static-top"><div class="num"></div></div>
+        <div class="half bottom static-bottom"><div class="num"></div></div>
+        <div class="half top flip-top"><div class="num"></div></div>
+        <div class="half bottom flip-bottom"><div class="num"></div></div>`;
+      this.sTop = el.querySelector('.static-top .num');
+      this.sBot = el.querySelector('.static-bottom .num');
+      this.fTop = el.querySelector('.flip-top .num');
+      this.fBot = el.querySelector('.flip-bottom .num');
+      this.fTopEl = el.querySelector('.flip-top');
+      this.fBotEl = el.querySelector('.flip-bottom');
+      this.setInstant('00');
+    }
+    setInstant(v) {
+      this.value = v;
+      this.sTop.textContent = this.sBot.textContent = this.fTop.textContent = this.fBot.textContent = v;
+    }
+    set(v, animate = true) {
+      if (v === this.value && !this.pending) return;
+      if (!animate || document.hidden) { this.pending = null; this.flipping = false; this.el.classList.remove('flipping'); this.setInstant(v); return; }
+      if (this.flipping) { this.pending = v; return; }
+      this.flip(v);
+    }
+    flip(next) {
+      this.flipping = true;
+      const old = this.value;
+      this.sTop.textContent = next;      // revealed behind the falling flap
+      this.sBot.textContent = old;       // old bottom stays until the new flap lands
+      this.fTop.textContent = old;       // falling flap (old top)
+      this.fBot.textContent = next;      // rising flap (new bottom)
+      this.el.classList.remove('flipping');
+      void this.el.offsetWidth;          // restart animation
+      this.el.classList.add('flipping');
+      const done = () => {
+        this.fBotEl.removeEventListener('animationend', done);
+        this.value = next;
+        this.setInstant(next);
+        this.el.classList.remove('flipping');
+        this.flipping = false;
+        if (this.pending !== null) {
+          const p = this.pending; this.pending = null;
+          if (p !== this.value) this.flip(p);
+        }
+      };
+      this.fBotEl.addEventListener('animationend', done);
+    }
+  }
+
+  const cards = {
+    h: new FlipCard(document.getElementById('card-h')),
+    m: new FlipCard(document.getElementById('card-m')),
+    s: new FlipCard(document.getElementById('card-s'))
+  };
+  const tag = document.createElement('div');
+  tag.className = 'tag';
+  document.getElementById('card-h').appendChild(tag);
+
+  /* ================= Helpers ================= */
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, '0');
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  function beep(times = 3) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      for (let i = 0; i < times; i++) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = 880;
+        o.connect(g); g.connect(ctx.destination);
+        const t = ctx.currentTime + i * 0.45;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        o.start(t); o.stop(t + 0.35);
+      }
+      setTimeout(() => ctx.close(), times * 450 + 500);
+    } catch {}
+  }
+
+  function notify(title, body) {
+    try {
+      if (!('Notification' in window)) return;
+      if (Notification.permission === 'granted') new Notification(title, { body, silent: true });
+      else if (Notification.permission !== 'denied') Notification.requestPermission();
+    } catch {}
+  }
+
+  /* ================= Mode state ================= */
+  const now = () => Date.now();
+
+  // Real-time clock ------------------------------------------
+  const clock = {
+    name: 'clock', running: false,
+    get tag() { return new Date().getHours() >= 12 ? 'PM' : 'AM'; },
+    parts() {
+      const d = new Date(); let h = d.getHours() % 12; if (h === 0) h = 12;
+      return { h, m: d.getMinutes(), s: d.getSeconds() };
+    },
+    show() { const p = this.parts(); return p.h * 3600 + p.m * 60 + p.s; },
+    start() {}, pause() {}, reset() {},
+    sub() { return new Date().toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' }); },
+    editable() { return false; },
+    tick() {}
+  };
+
+  // Stopwatch -------------------------------------------------
+  const stopwatch = {
+    name: 'stopwatch', tag: 'TIMER',
+    goal: store.get('sw_goal', 0), goalHit: false,   // goal in seconds (0 = none)
+    elapsed: 0, startedAt: 0, running: false,
+    ms() { return this.elapsed + (this.running ? now() - this.startedAt : 0); },
+    show() { return Math.floor(this.ms() / 1000); },
+    start() { if (this.running) return; this.running = true; this.startedAt = now(); },
+    pause() { if (!this.running) return; this.elapsed = this.ms(); this.running = false; },
+    reset() { this.running = false; this.elapsed = 0; this.goalHit = false; },
+    sub() {
+      const state = this.running ? 'Running' : (this.elapsed ? 'Paused' : 'Timer');
+      return this.goal ? `${state} \u00b7 Goal ${fmtGoal(this.goal)}` : state;
+    },
+    editable() { return false; },
+    tick() {
+      if (this.running && this.goal > 0 && !this.goalHit && this.ms() >= this.goal * 1000) {
+        this.goalHit = true;
+        finished('Study goal reached', `You studied for ${fmtGoal(this.goal)}.`, false);
+      }
+    }
+  };
+
+  // Countdown -------------------------------------------------
+  const countdown = {
+    name: 'countdown', tag: 'COUNTDOWN',
+    total: store.get('cd_total', 300),        // seconds
+    elapsed: 0, startedAt: 0, running: false, done: false,
+    ms() { return this.elapsed + (this.running ? now() - this.startedAt : 0); },
+    show() { return Math.max(0, Math.ceil((this.total * 1000 - this.ms()) / 1000)); },
+    start() {
+      if (this.running || this.total <= 0) return;
+      if (this.done) this.reset();
+      this.running = true; this.startedAt = now();
+    },
+    pause() { if (!this.running) return; this.elapsed = this.ms(); this.running = false; },
+    reset() { this.running = false; this.elapsed = 0; this.done = false; },
+    sub() {
+      if (this.done) return 'Time is up';
+      if (this.running) {
+        const end = new Date(now() + this.show() * 1000);
+        return 'Ends ' + end.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      }
+      return this.elapsed ? 'Paused' : 'Set time';
+    },
+    editable() { return !this.running && this.elapsed === 0; },
+    adjust(unit, delta) {
+      if (!this.editable()) return;
+      const step = { h: 3600, m: 60, s: 1 }[unit];
+      this.total = Math.min(99 * 3600 + 59 * 60 + 59, Math.max(0, this.total + delta * step));
+      this.done = false;
+      store.set('cd_total', this.total);
+    },
+    tick() {
+      if (this.running && this.show() === 0) {
+        this.running = false; this.elapsed = this.total * 1000; this.done = true;
+        finished('Countdown finished', 'Your timer is up.');
+      }
+    }
+  };
+
+  // Pomodoro --------------------------------------------------
+  const pomodoro = {
+    name: 'pomodoro',
+    cfg: store.get('pomo_cfg', { focus: 25, short: 5, long: 15, rounds: 4 }),
+    phase: 'focus', round: 1,
+    elapsed: 0, startedAt: 0, running: false,
+    get tag() { return this.phase === 'focus' ? 'FOCUS' : 'BREAK'; },
+    phaseSecs() { return this.cfg[this.phase] * 60; },
+    ms() { return this.elapsed + (this.running ? now() - this.startedAt : 0); },
+    show() { return Math.max(0, Math.ceil((this.phaseSecs() * 1000 - this.ms()) / 1000)); },
+    start() { if (this.running) return; this.running = true; this.startedAt = now(); },
+    pause() { if (!this.running) return; this.elapsed = this.ms(); this.running = false; },
+    reset() { this.running = false; this.elapsed = 0; this.phase = 'focus'; this.round = 1; },
+    sub() {
+      const label = this.phase === 'focus' ? 'Focus' : (this.phase === 'long' ? 'Long break' : 'Break');
+      return `${label} ${this.round}/${this.cfg.rounds}`;
+    },
+    editable() { return false; },
+    next() {
+      if (this.phase === 'focus') {
+        this.phase = this.round >= this.cfg.rounds ? 'long' : 'short';
+      } else {
+        if (this.phase === 'long') this.round = 1; else this.round += 1;
+        this.phase = 'focus';
+      }
+      this.elapsed = 0; this.startedAt = now();
+    },
+    tick() {
+      if (this.running && this.show() === 0) {
+        const was = this.phase;
+        this.next();
+        const msg = was === 'focus' ? 'Time for a break.' : 'Back to focus.';
+        finished('Pomodoro', msg, false);
+      }
+    }
+  };
+
+  function fmtGoal(sec) {
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+    return h ? (m ? `${h}h ${m}m` : `${h}h`) : `${m}m`;
+  }
+
+  // Promises (a view, not a timer) ------------------------------
+  const promises = {
+    name: 'promises', running: false,
+    get tag() { return clock.tag; },
+    show() { return clock.show(); }, start() {}, pause() {}, reset() {},
+    sub() { return 'Promises'; }, editable() { return false; }, tick() {}
+  };
+
+  const modes = { clock, stopwatch, countdown, pomodoro, promises };
+  let current = store.get('mode', 'clock');
+  if (!modes[current]) current = 'stopwatch';
+
+  /* ================= UI wiring ================= */
+  const pill = $('pill');
+  const clockEl = $('clock');
+
+  function finished(title, body, flash = true) {
+    beep(3);
+    notify(title, body);
+    if (flash) {
+      clockEl.classList.add('ended');
+      setTimeout(() => clockEl.classList.remove('ended'), 3500);
+    }
+    syncPill();
+  }
+
+  function fmtMain(totalSecs) {
+    const h = Math.floor(totalSecs / 3600), m = Math.floor((totalSecs % 3600) / 60), s = totalSecs % 60;
+    return `${h}:${pad(m)}:${pad(s)}`;
+  }
+
+  function render(animate = true) {
+    const mode = modes[current];
+    const secs = mode.show();
+    let h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
+    cards.h.set(pad(h), animate);
+    cards.m.set(pad(m), animate);
+    cards.s.set(pad(s), animate);
+    tag.textContent = mode.tag;
+    $('pillMain').textContent = fmtMain(secs);
+    $('pillSub').textContent = mode.sub();
+    $('status').textContent = '';
+    document.title = current === "promises" ? "Promises \u00b7 Flip Timer" : `${fmtMain(secs)} \u00b7 Flip Timer`;
+  }
+
+  function syncPill() {
+    const on = modes[current].running;
+    pill.classList.toggle('on', on);
+    pill.setAttribute('aria-checked', String(on));
+    document.body.classList.toggle('editable', modes[current].editable && modes[current].editable());
+  }
+
+  function toggle() {
+    const mode = modes[current];
+    clockEl.classList.remove('ended');
+    if (mode.running) mode.pause(); else mode.start();
+    syncPill(); render();
+  }
+  function reset() {
+    modes[current].reset();
+    clockEl.classList.remove('ended');
+    syncPill(); render();
+  }
+  function setMode(name) {
+    if (!modes[name] || name === current) return;
+    current = name; store.set('mode', name);
+    document.body.className = document.body.className.replace(/mode-\w+/g, '').trim();
+    document.body.classList.add('mode-' + name);
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === name));
+    $('panel').hidden = true;
+    syncPill(); render(true);
+  }
+
+  // slide-to-toggle: click, or drag the knob/pill horizontally
+  let drag = null;
+  pill.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, moved: false }; pill.setPointerCapture(e.pointerId); });
+  pill.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 6) drag.moved = true;
+    const knob = pill.querySelector('.knob');
+    const on = modes[current].running;
+    const lim = 40;
+    const t = Math.max(on ? -lim : 0, Math.min(on ? 0 : lim, dx));
+    knob.style.transition = 'none';
+    knob.style.transform = `translateX(${t}px)`;
+  });
+  pill.addEventListener('pointerup', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, moved = drag.moved, on = modes[current].running;
+    const knob = pill.querySelector('.knob');
+    knob.style.transition = ''; knob.style.transform = '';
+    drag = null;
+    if (!moved) toggle();
+    else if ((!on && dx > 24) || (on && dx < -24)) toggle();
+  });
+  pill.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); toggle(); } });
+
+  $('resetBtn').addEventListener('click', reset);
+  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('fsBtn').addEventListener('click', () => toggleFS());
+
+  // countdown steppers
+  document.querySelectorAll('.card-wrap').forEach(w => {
+    const unit = w.dataset.unit;
+    const bump = (dir, e) => {
+      if (current !== 'countdown') return;
+      const big = e && e.shiftKey ? (unit === 's' ? 10 : 5) : 1;
+      countdown.adjust(unit, dir * big); syncPill(); render();
+    };
+    w.querySelector('.up').addEventListener('click', (e) => bump(1, e));
+    w.querySelector('.down').addEventListener('click', (e) => bump(-1, e));
+    w.addEventListener('wheel', (e) => { e.preventDefault(); bump(e.deltaY < 0 ? 1 : -1, e); }, { passive: false });
+  });
+
+  // settings (available in every mode)
+  function fillSettings() {
+    $('setGoalH').value = Math.floor(stopwatch.goal / 3600);
+    $('setGoalM').value = Math.floor((stopwatch.goal % 3600) / 60);
+    $('setFocus').value = pomodoro.cfg.focus; $('setShort').value = pomodoro.cfg.short;
+    $('setLong').value = pomodoro.cfg.long;   $('setRounds').value = pomodoro.cfg.rounds;
+  }
+  $('gearBtn').addEventListener('click', () => {
+    const p = $('panel');
+    if (p.hidden) fillSettings();
+    p.hidden = !p.hidden;
+  });
+  // tap outside the settings panel closes it (important on phones where it covers the screen)
+  document.addEventListener('pointerdown', (e) => {
+    const p = $('panel');
+    if (!p.hidden && !p.contains(e.target) && !$('gearBtn').contains(e.target)) p.hidden = true;
+  });
+  $('chips').addEventListener('click', (e) => {
+    const min = e.target.dataset && e.target.dataset.min;
+    if (min === undefined) return;
+    $('setGoalH').value = Math.floor(min / 60); $('setGoalM').value = min % 60;
+  });
+  $('saveBtn').addEventListener('click', () => {
+    const v = (id, d, lo, hi) => { const n = parseInt($(id).value, 10); return Math.min(hi, Math.max(lo, isNaN(n) ? d : n)); };
+    stopwatch.goal = v('setGoalH', 0, 0, 23) * 3600 + v('setGoalM', 0, 0, 59) * 60;
+    stopwatch.goalHit = stopwatch.ms() >= stopwatch.goal * 1000 && stopwatch.goal > 0;
+    store.set('sw_goal', stopwatch.goal);
+    const cfg = {
+      focus: v('setFocus', 25, 1, 180), short: v('setShort', 5, 1, 60),
+      long: v('setLong', 15, 1, 90), rounds: v('setRounds', 4, 1, 12)
+    };
+    if (JSON.stringify(cfg) !== JSON.stringify(pomodoro.cfg)) { pomodoro.cfg = cfg; store.set('pomo_cfg', cfg); pomodoro.reset(); }
+    $('panel').hidden = true; syncPill(); render();
+  });
+
+  // keyboard
+  window.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space') { e.preventDefault(); if (current !== 'clock' && current !== 'promises') toggle(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+    else if (e.key === '1') setMode('clock');
+    else if (e.key === '2') setMode('stopwatch');
+    else if (e.key === '3') setMode('countdown');
+    else if (e.key === '4') setMode('pomodoro');
+    else if (e.key === '5') setMode('promises');
+    else if (e.key === 'f' || e.key === 'F') toggleFS();
+  });
+
+  function toggleFS() {
+    if (window.desktop) return window.desktop.toggleFullscreen();
+    const el = document.documentElement;
+    if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen(); }
+    else if (el.requestFullscreen) { const r = el.requestFullscreen(); if (r && r.catch) r.catch(() => {}); }
+  }
+  // iPhone Safari has no fullscreen API: hide the button instead of showing one that does nothing
+  if (!window.desktop && !document.documentElement.requestFullscreen) document.body.classList.add('no-fs');
+
+  /* ================= Promises ================= */
+  let plist = store.get('promises', []);
+  const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const CROSS = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function savePromises() { store.set('promises', plist); }
+  function renderPromises() {
+    const grid = $('prGrid'); grid.textContent = '';
+    const k = plist.filter(x => x.status === 'right').length, w = plist.filter(x => x.status === 'wrong').length;
+    const decided = k + w, pending = plist.length - decided;
+    const pct = decided ? Math.round(k / decided * 100) : null;
+    $('prPct').textContent = pct === null ? '\u2013' : pct + '%';
+    $('prRing').style.setProperty('--p', pct || 0);
+    $('prSub').textContent = plist.length ? `${k} done \u00b7 ${w} missed \u00b7 ${pending} pending` : 'No promises yet';
+    if (!plist.length) { const e = document.createElement('div'); e.className = 'pr-empty'; e.textContent = 'No promises yet. Write one above.'; grid.appendChild(e); return; }
+    plist.forEach(p => {
+      const t = document.createElement('div'); t.className = 'tile' + (p.status ? ' ' + p.status : '');
+      const txt = document.createElement('div'); txt.className = 'txt'; txt.textContent = p.text;
+      const meta = document.createElement('div'); meta.className = 'meta';
+      meta.textContent = new Date(p.created).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+      const del = document.createElement('button'); del.className = 'del'; del.title = 'Delete'; del.innerHTML = CROSS;
+      del.onclick = () => { plist = plist.filter(x => x.id !== p.id); savePromises(); renderPromises(); };
+      const acts = document.createElement('div'); acts.className = 'acts';
+      const mk = (cls, label, icon, val) => {
+        const b = document.createElement('button'); b.className = cls + (p.status === val ? ' on' : ''); b.innerHTML = icon + label;
+        b.onclick = () => { p.status = p.status === val ? null : val; savePromises(); renderPromises(); };
+        return b;
+      };
+      acts.append(mk('r', 'Done', CHECK, 'right'), mk('w', 'Missed', CROSS, 'wrong'));
+      t.append(del, txt, meta, acts); grid.appendChild(t);
+    });
+  }
+  $('prForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = $('prInput').value.trim(); if (!v) return;
+    plist.unshift({ id: Date.now() + Math.random(), text: v, created: Date.now(), status: null });
+    $('prInput').value = ''; savePromises(); renderPromises();
+  });
+  renderPromises();
+
+  /* ================= Main loop ================= */
+  function loop() {
+    Object.values(modes).forEach(m => m.tick());
+    render(true);
+    document.body.classList.toggle('editable', current === 'countdown' && countdown.editable());
+  }
+  setInterval(loop, 100);
+
+  // initial paint (no animation)
+  document.body.classList.add('mode-' + current);
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === current));
+  syncPill(); render(false);
+})();
+
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
+}
+</script>
+</body>
+</html>
